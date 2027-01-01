@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: football-live
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_DEMO_MODE
+        value: "false"
+      - key: FOOTBALL_DATA_TOKEN
+        sync: false

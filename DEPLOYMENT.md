@@ -1,3 +1,15 @@
+# Render deployment
+
+1. Push this repository to GitHub.
+2. In Render, choose **Blueprint** and connect the repository.
+3. Render detects `render.yaml` and creates a Node web service.
+4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the browser-safe Supabase values.
+5. Set `FOOTBALL_DATA_TOKEN` to the server-only Football-Data.org token if you have one.
+6. Deploy. The web service builds `dist`, serves the React app, and runs `/api/matches` and `/api/standings`.
+7. Configure the deployed URL as an allowed redirect URL in Supabase Auth.
+
+When `FOOTBALL_DATA_TOKEN` is absent, `/api/matches` uses the configured fallback match source and `/api/standings` is empty.
+
 # Free deployment — Cloudflare Pages
 
 1. Push this repository to a GitHub repository.
