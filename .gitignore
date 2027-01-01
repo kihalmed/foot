@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.dev.vars
+.wrangler
+playwright-report
+test-results
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
